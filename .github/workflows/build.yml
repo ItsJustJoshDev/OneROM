@@ -1,4 +1,4 @@
-name: Build OneROM
+name: OneROM
 
 on:
   workflow_dispatch:
