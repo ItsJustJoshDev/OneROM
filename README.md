@@ -3,9 +3,9 @@
 > [!NOTE]
 > **Android 17 QPR2 / One UI 9.5 Beta - Galaxy S26 Ultra donor**
 > This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU6ZZKN / Android 17 QPR2 / One UI 9.5`).
-> The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing.
+> The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing. Galaxy Note10+ (`d2s`) support is currently in testing (Maintainer: Joshua Malava).
 
-**One UI 9.5 Port for the Samsung Galaxy S10 / S10+ Exynos (`beyond1lte` / `beyond2lte`)**
+**One UI 9.5 Port for the Samsung Galaxy S10 / S10+ / Note10+ Exynos (`beyond1lte` / `beyond2lte` / `d2s`)**
 
 An authentic native Samsung One UI 9.5 port for the Samsung Galaxy S10 / S10+ Exynos, built from Galaxy S26 Ultra (`SM-S948B`) donor firmware with customized Exynos 9820 hardware adaptations.
 
@@ -17,11 +17,12 @@ An authentic native Samsung One UI 9.5 port for the Samsung Galaxy S10 / S10+ Ex
 | :--- | :--- | :--- | :--- | :--- |
 | **Galaxy S10 LTE** | Exynos 9820 | `beyond1lte` | SM-G973F / SM-G973N | S10 hardware tested |
 | **Galaxy S10+ LTE** | Exynos 9820 | `beyond2lte` | SM-G975F / SM-G975N | Hardware testing required |
+| **Galaxy Note10+ LTE** | Exynos 9825 | `d2s` | SM-N975F | In testing (Maintainer: Joshua Malava) |
 | **Galaxy S10 5G** | Exynos 9820 | `beyondx` | SM-G977F / SM-G977N | **NOT SUPPORTED** |
 | **Galaxy S10e LTE** | Exynos 9820 | `beyond0lte` | SM-G970F / SM-G970N | **NOT SUPPORTED** |
 
 > [!NOTE]
-> This release natively supports the Exynos 9820 Galaxy S10 (`beyond1lte`) and Galaxy S10+ (`beyond2lte`). Snapdragon variants and other models (`beyond0lte`, `beyondx`) are not supported by this tree. Contributions are appreciated.
+> This release natively supports the Exynos 9820 Galaxy S10 (`beyond1lte`) and Galaxy S10+ (`beyond2lte`), with Exynos 9825 Galaxy Note10+ (`d2s`) support in testing. Snapdragon variants and other models (`beyond0lte`, `beyondx`) are not supported by this tree. Contributions are appreciated.
 
 ---
 
@@ -160,6 +161,7 @@ Set the donor directory to your own path, then build each target separately:
 export ONEUI95_DONOR_DIR="/absolute/path/to/S948BXXU6ZZKN"
 ./build.sh beyond1lte --9.5 --release
 ./build.sh beyond2lte --9.5 --release
+./build.sh d2s --9.5 --release
 ```
 
 An already extracted, matching donor in `out/fw/SM-S948B_OXM/` can be reused.
@@ -196,7 +198,7 @@ the public AOSP test key and will not produce byte-identical release ZIPs.
 - **KernelSU Next Team**: For modern root support on Android 17.
 - **AaronB (`aaronthetechie1`)**: For the updated KernelSU integration,
   wallpaper tilt effect, and help with the face-unlock port.
-- **Joshua Malava**: For the original Note10 One UI 9.5 app adapted for S10.
+- **Joshua Malava**: Galaxy Note10+ (`d2s`) port maintainer, and original Note10 One UI 9.5 app adapted for S10.
 - **OneROM Contributors & @DaManMikey**: For the OneROM port, patches, and native One UI 9 adaptation.
 
 ---
