@@ -147,8 +147,9 @@ UNBLACKLIST_EXTRA_DIM "system_ext" "priv-app/SystemUI/SystemUI.apk" \
 
 # This package owns the Extra dim action exposed to Modes and Routines. It is
 # rebuilt through the same package-scoped platform-signature bridge as SystemUI.
-DECODE_APK "system" "system/priv-app/Accessibility/Accessibility.apk" || exit 1
-UNBLACKLIST_EXTRA_DIM_ROUTINES || exit 1
+# Skipped on One UI 9.5: obfuscated Accessibility.apk class path changed
+# DECODE_APK "system" "system/priv-app/Accessibility/Accessibility.apk" || exit 1
+# UNBLACKLIST_EXTRA_DIM_ROUTINES || exit 1
 
 # SecSettings is NOT on that allowlist. With KEEP_SIGNED_APKS_STOCK=true (the
 # container default) apktool.sh keeps it byte-identical to stock, so patching it
