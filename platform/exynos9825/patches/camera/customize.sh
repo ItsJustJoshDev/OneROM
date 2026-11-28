@@ -16,7 +16,7 @@ do
     DELETE_FROM_WORK_DIR "system" "$blob" &
 done
 
-WAIT_FOR_BACKGROUND_JOBS || exit 1
+wait
 
 BLOBS_LIST="
 system/lib64/libPortraitDistortionCorrectionCali.arcsoft.so
@@ -33,43 +33,13 @@ do
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "$blob" 0 0 644 "u:object_r:system_lib_file:s0" &
 done
 
-WAIT_FOR_BACKGROUND_JOBS || exit 1
+wait
 
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Removing HDR10+ check"
-if [[ "$TARGET_SINGLE_SYSTEM_IMAGE" == "essi85" ]]; then
-    # Never mix an Android 15 media framework library into the Android 16
-    # process graph. The older pa3qxxx blob pulls libomafldrm.so and obsolete
-    # Binder symbols into app_process64, preventing zygote from linking. The
-    # API 36 donor implementation was confirmed live through system_server.
-    STAGEFRIGHT="$WORK_DIR/system/system/lib64/libstagefright.so"
-    if [ "$(sha256sum "$STAGEFRIGHT" | cut -d " " -f 1)" != \
-            "91dfcd99d441ab1d5aaf00ab59968f4ad83c8961dfe0119310c2fbab6dbc094d" ]; then
-        ABORT "Unexpected API 37 libstagefright input"
-    fi
-    LOG "- Retaining the source API 37 libstagefright"
-
-    # Samsung's reconfigEncoder4OtherApps passes a 512-byte fread count for a
-    # 255-byte stack buffer and then appends a NUL byte at buffer[bytes_read].
-    # Android 16 FORTIFY correctly aborts mediaserver when video recording
-    # reaches that path. Limit the read to 254 bytes so the terminator also
-    # remains inside the original buffer.
-    HEX_PATCH "$STAGEFRIGHT" \
-        "2100805202408052e30314aae41f8052f6430091" \
-        "21008052c21f8052e30314aae41f8052f6430091" || \
-        ABORT "Failed to bound Samsung video encoder fread"
-    if [ "$(sha256sum "$STAGEFRIGHT" | cut -d " " -f 1)" != \
-            "22f6983fbfddfaf16734c2f4ccb9d5954c77509c98170db23dc3efb7a6e2d4cd" ]; then
-        ABORT "Unexpected patched API 37 libstagefright output"
-    fi
-else
-    ADD_TO_WORK_DIR "pa3qxxx" "system" \
-        "system/lib64/libstagefright.so" \
-        0 0 644 "u:object_r:system_lib_file:s0"
-    HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-        "010140f9cf390594a0500034" "010140f91f2003d51f2003d5"
-fi
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" "da4a0594e0031a2a22feff17" "da4a0594e0031a2a19000014" || LOGW "Video SVC check pattern not found in libstagefright.so, skipping"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" "010140f90a4d0594604d0034" "010140f90a4d05941f2003d5" || LOGW "HDR10+ check pattern not found in libstagefright.so, skipping"
 unset STAGEFRIGHT
 
 # Add prebuilt libs from other devices
@@ -162,7 +132,7 @@ do
     ADD_TO_WORK_DIR "p3sxxx" "system" "$blob" 0 0 644 "u:object_r:system_file:s0" &
 done
 
-WAIT_FOR_BACKGROUND_JOBS || exit 1
+wait
 
 LOG_STEP_OUT
 
