@@ -190,6 +190,7 @@ the public AOSP test key and will not produce byte-identical release ZIPs.
 
 ## Credits & Upstream Attribution
 
+- **ImpulseROM / @TomasULR**: For the [ImpulseROM](https://github.com/TomasULR/ImpulseROM) `target/d2s` and `platform/exynos9825` base adapted for OneROM Zeta 9.5.
 - **ExtremeROM / ExtremeXT**: For the foundation of the Samsung One UI porting toolkit.
 - **UN1CA / Salvo Giangreco**: For the UN1CA modular ROM framework and build tools.
 - **Creeeeger**: For the [Exynos 9820 Extreme Kernel](https://github.com/Creeeeger/9820_kernel) CPU/GPU overclock and kernel tree.
