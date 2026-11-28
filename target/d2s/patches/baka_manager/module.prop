@@ -1,0 +1,4 @@
+id=baka_manager
+name=Baka Manager
+author=ItsJustJoshDev
+description=Preloads Baka kernel manager APK into system/preload
