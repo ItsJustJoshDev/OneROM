@@ -76,9 +76,16 @@ jobs:
               raise SystemExit("Empty GoFile folder ID")
           req = urllib.request.Request("https://api.gofile.io/accounts", data=b"", method="POST")
           token = json.loads(urllib.request.urlopen(req).read())["data"]["token"]
-          cfg = urllib.request.urlopen("https://gofile.io/dist/js/config.js").read().decode("utf-8", "ignore")
-          m = re.search(r'wt\s*[:=]\s*"([^"]+)"', cfg)
-          wt = m.group(1) if m else "4fd6sg89d7s6"
+          wt = "4fd6sg89d7s6"
+          for js_url in ("https://gofile.io/dist/js/global.js", "https://gofile.io/dist/js/config.js"):
+              try:
+                  cfg = urllib.request.urlopen(js_url).read().decode("utf-8", "ignore")
+                  m = re.search(r'wt\s*[:=]\s*"([^"]+)"', cfg)
+                  if m:
+                      wt = m.group(1)
+                      break
+              except Exception:
+                  pass
           def get_zip(fid):
               r = urllib.request.Request(
                   f"https://api.gofile.io/contents/{fid}?wt={wt}",
