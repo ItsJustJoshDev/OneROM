@@ -61,10 +61,21 @@ jobs:
           source ./buildenv.sh ${{ matrix.target }}
           ./scripts/build_dependencies.sh
 
-      - name: Download source firmware
+      - name: Download source firmware (One UI 9.5 from GoFile secret)
+        env:
+          GOFILE_URL: ${{ secrets.S26U_95_GOFILE_URL }}
         run: |
           source ./buildenv.sh ${{ matrix.target }}
-          ./scripts/download_fw.sh --force --ignore-target
+          DEST="$ODIN_DIR/SM-S948B_OXM"
+          mkdir -p "$DEST"
+          FOLDER_ID="${GOFILE_URL##*/}"
+          FOLDER_ID="${FOLDER_ID%%\?*}"
+          TOKEN=$(curl -s -X POST https://api.gofile.io/accounts | jq -r '.data.token')
+          DL_URL=$(curl -s -H "Authorization: Bearer $TOKEN" -H "X-Website-Token: 4fd6sg89d7s6" "https://api.gofile.io/contents/$FOLDER_ID?wt=4fd6sg89d7s6" | jq -r '[.data.children[] | select(.name | endswith(".zip"))][0].link')
+          curl -fL -b "accountToken=$TOKEN" -o "$DEST/fw.zip" "$DL_URL"
+          unzip -j -o "$DEST/fw.zip" -d "$DEST"
+          rm -f "$DEST/fw.zip"
+          printf '%s' "S948BXXU6ZZKN/OXM/S948BXXU6ZZKN/S948BXXU6ZZKN" > "$DEST/.downloaded" 
 
       - name: Extract source firmware
         run: |

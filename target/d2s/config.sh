@@ -36,7 +36,7 @@ TARGET_VNDK_VERSION=31
 # separate defect (a post-mount hang before SELinux/property loading) is
 # still open and unrelated to this setting.
 TARGET_SYSTEM_AS_ROOT=true
-TARGET_SINGLE_SYSTEM_IMAGE="r12s_native"
+TARGET_SINGLE_SYSTEM_IMAGE="s26u_95_native"
 TARGET_OS_FILE_SYSTEM="ext4"
 TARGET_SUPER_PARTITION_SIZE=0
 TARGET_SUPER_GROUP_NAME="none"
