@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Android 17 QPR2 / One UI 9.5 Beta - Galaxy S26 Ultra donor**
 > This branch (`seventeenqpr2`) contains One UI 9.5 ported from the Galaxy S26 Ultra Beta (`SM-S948B / S948BXXU6ZZKN / Android 17 QPR2 / One UI 9.5`).
-> The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing. Galaxy Note10+ (`d2s`) support is currently in testing (Maintainer: Joshua Malava).
+> The Galaxy S10 (`beyond1lte`) has been tested on hardware. Galaxy S10+ (`beyond2lte`) builds require further hardware testing. Galaxy Note10+ (`d2s`) support is currently in testing (Maintainer: Joshua Malava). Galaxy Note10+ (`d2s`) support is currently in testing (Maintainer: Joshua Malava).
 
 **One UI 9.5 Port for the Samsung Galaxy S10 / S10+ / Note10+ Exynos (`beyond1lte` / `beyond2lte` / `d2s`)**
 
@@ -17,7 +17,7 @@ An authentic native Samsung One UI 9.5 port for the Samsung Galaxy S10 / S10+ Ex
 | :--- | :--- | :--- | :--- | :--- |
 | **Galaxy S10 LTE** | Exynos 9820 | `beyond1lte` | SM-G973F / SM-G973N | S10 hardware tested |
 | **Galaxy S10+ LTE** | Exynos 9820 | `beyond2lte` | SM-G975F / SM-G975N | Hardware testing required |
-| **Galaxy Note10+ LTE** | Exynos 9825 | `d2s` | SM-N975F | In testing (Maintainer: Joshua Malava) |
+| **Galaxy Note10+ LTE** | Exynos 9825 | `d2s` | SM-N975F / SM-N975F/DS | In testing (Maintainer: Joshua Malava) |
 | **Galaxy S10 5G** | Exynos 9820 | `beyondx` | SM-G977F / SM-G977N | **NOT SUPPORTED** |
 | **Galaxy S10e LTE** | Exynos 9820 | `beyond0lte` | SM-G970F / SM-G970N | **NOT SUPPORTED** |
 
