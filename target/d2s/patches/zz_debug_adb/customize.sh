@@ -1,13 +1,13 @@
 # Test builds only: lets the host capture logcat from a boot loop on a freshly formatted
 # device (no adb_keys on /data yet). Never enabled for releases.
-if [[ "${IMPULSE_DEBUG_ADB_KEY:-}" == "" ]]; then
-    LOG "- Skipping (IMPULSE_DEBUG_ADB_KEY not set)"
-    return 0
+if [[ -n "${IMPULSE_DEBUG_ADB_KEY:-}" ]]; then
+    [ -f "$IMPULSE_DEBUG_ADB_KEY" ] || ABORT "IMPULSE_DEBUG_ADB_KEY does not exist: $IMPULSE_DEBUG_ADB_KEY"
+    mkdir -p "$WORK_DIR/product/etc/security"
+    cp "$IMPULSE_DEBUG_ADB_KEY" "$WORK_DIR/product/etc/security/adb_keys"
+    SET_METADATA "product" "etc/security/adb_keys" 0 0 644 "u:object_r:adb_keys_file:s0"
+else
+    SET_PROP "product" "ro.adb.secure" "0"
 fi
-[ -f "$IMPULSE_DEBUG_ADB_KEY" ] || ABORT "IMPULSE_DEBUG_ADB_KEY does not exist: $IMPULSE_DEBUG_ADB_KEY"
-mkdir -p "$WORK_DIR/product/etc/security"
-cp "$IMPULSE_DEBUG_ADB_KEY" "$WORK_DIR/product/etc/security/adb_keys"
-SET_METADATA "product" "etc/security/adb_keys" 0 0 644 "u:object_r:adb_keys_file:s0"
 SET_PROP "product" "persist.sys.usb.config" "mtp,adb"
 
 # Return to recovery after repeated failed boots so unattended tests cannot get stuck in a loop.

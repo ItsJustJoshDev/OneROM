@@ -31,7 +31,7 @@ SET_METADATA "product" "priv-app/HotwordEnrollmentXGoogleExCORTEXM4" 0 0 755 "u:
 SET_METADATA "product" "priv-app/HotwordEnrollmentXGoogleExCORTEXM4/HotwordEnrollmentXGoogleExCORTEXM4.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
-if [[ "$TARGET_SINGLE_SYSTEM_IMAGE" != "essi85" || \
+if [[ ( "$TARGET_SINGLE_SYSTEM_IMAGE" != "essi85" && "$TARGET_SINGLE_SYSTEM_IMAGE" != "s26u_95_native" ) || \
         "${INCLUDE_LEGACY_WFD:-false}" == "true" ]]; then
     LOG_STEP_IN "- Adding 32-Bit S21 (p3sxxx) WFD blobs"
     ADD_TO_WORK_DIR "p3sxxx" "system" "system/bin/remotedisplay" 0 2000 755 "u:object_r:remotedisplay_exec:s0"

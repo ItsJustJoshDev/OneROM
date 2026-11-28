@@ -87,7 +87,7 @@ SET_PROP "product" "bluetooth.profile.sap.server.enabled" "true"
 SET_PROP "product" "bluetooth.profile.ccp.server.enabled" "false"
 SET_PROP "product" "bluetooth.profile.vcp.controller.enabled" "false"
 
-if [[ "$TARGET_SINGLE_SYSTEM_IMAGE" == "essi85" ]]; then
+if [[ "$TARGET_SINGLE_SYSTEM_IMAGE" == "essi85" || "$TARGET_SINGLE_SYSTEM_IMAGE" == "s26u_95_native" ]]; then
     # One UI 8.5 already provides the API 36 com.android.bt APEX. Installing
     # the Android 15 b0sxxx com.android.btservices APEX beside it creates two
     # active modules for com.android.bluetooth; the older AdapterService lacks

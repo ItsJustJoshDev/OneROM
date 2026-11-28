@@ -1,4 +1,4 @@
-name: Build ExtremeROM
+name: Build OneROM
 
 on:
   workflow_dispatch:

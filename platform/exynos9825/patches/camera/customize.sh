@@ -103,7 +103,7 @@ LOG_STEP_IN "- Pinning the source-generation FilterProvider"
 # whatever an incremental work dir happens to hold. Both APKs are signed with
 # the same Samsung Cert, so nothing else in the tree has to change.
 DELETE_FROM_WORK_DIR "system" "system/app/FilterProvider/FilterProvider.apk"
-ADD_TO_WORK_DIR "$FW_DIR/$SOURCE_FIRMWARE_PATH" "system" \
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" \
     "system/app/FilterProvider/FilterProvider.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 
@@ -143,6 +143,6 @@ LOG_STEP_IN "- Restoring the stock Note10+ SamsungCamera"
 # Ship the target firmware's own camera byte for byte; it is genuinely signed
 # and matches the device's camera HAL. validate_d2s_stock_camera() enforces it.
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
-ADD_TO_WORK_DIR "$FW_DIR/$TARGET_FIRMWARE_PATH" "system" \
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" \
     "system/priv-app/SamsungCamera/SamsungCamera.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
