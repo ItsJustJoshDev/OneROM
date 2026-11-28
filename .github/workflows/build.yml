@@ -68,53 +68,11 @@ jobs:
           source ./buildenv.sh ${{ matrix.target }}
           DEST="$ODIN_DIR/SM-S948B_OXM"
           mkdir -p "$DEST"
-          DL_URL=$(python3 - << 'PY'
-          import json, os, re, urllib.request
-          url = os.environ["GOFILE_URL"].strip().rstrip("/")
-          folder_id = url.split("/")[-1].split("?")[0]
-          if not folder_id:
-              raise SystemExit("Empty GoFile folder ID")
-          req = urllib.request.Request("https://api.gofile.io/accounts", data=b"", method="POST")
-          token = json.loads(urllib.request.urlopen(req).read())["data"]["token"]
-          wt = "4fd6sg89d7s6"
-          for js_url in ("https://gofile.io/dist/js/global.js", "https://gofile.io/dist/js/config.js"):
-              try:
-                  cfg = urllib.request.urlopen(js_url).read().decode("utf-8", "ignore")
-                  m = re.search(r'wt\s*[:=]\s*"([^"]+)"', cfg)
-                  if m:
-                      wt = m.group(1)
-                      break
-              except Exception:
-                  pass
-          def get_zip(fid):
-              r = urllib.request.Request(
-                  f"https://api.gofile.io/contents/{fid}?wt={wt}",
-                  headers={"Authorization": f"Bearer {token}", "X-Website-Token": wt, "User-Agent": "Mozilla/5.0"}
-              )
-              data = json.loads(urllib.request.urlopen(r).read())
-              if data.get("status") != "ok":
-                  raise SystemExit(f"GoFile API error: {data.get('status')}")
-              children = list((data.get("data") or {}).get("children", {}).values())
-              for c in children:
-                  if c.get("type") == "file" and c.get("name", "").endswith(".zip"):
-                      return c["link"]
-              for c in children:
-                  if c.get("type") == "folder":
-                      link = get_zip(c["id"])
-                      if link:
-                          return link
-              return None
-          link = get_zip(folder_id)
-          if not link:
-              raise SystemExit("No .zip file found in GoFile folder")
-          print(link + "|" + token)
-          PY
-          )
-          TOKEN="${DL_URL##*|}"
-          DL_URL="${DL_URL%|*}"
-          curl -fL -b "accountToken=$TOKEN" -o "$DEST/fw.zip" "$DL_URL"
-          unzip -j -o "$DEST/fw.zip" -d "$DEST"
-          rm -f "$DEST/fw.zip"
+          git clone --depth=1 https://github.com/ltsdw/gofile-downloader.git /tmp/gf
+          python3 -m pip install --break-system-packages -q requests || true
+          GF_DOWNLOAD_DIR="$DEST" python3 /tmp/gf/gofile-downloader.py "$GOFILE_URL"
+          rm -rf /tmp/gf
+          find "$DEST" -maxdepth 3 -name "*.zip" -exec unzip -j -o {} -d "$DEST" \; -exec rm -f {} \;
           printf '%s' "S948BXXU6ZZKN/OXM/S948BXXU6ZZKN/S948BXXU6ZZKN" > "$DEST/.downloaded"
 
       - name: Extract source firmware
