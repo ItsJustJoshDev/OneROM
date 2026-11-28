@@ -68,14 +68,47 @@ jobs:
           source ./buildenv.sh ${{ matrix.target }}
           DEST="$ODIN_DIR/SM-S948B_OXM"
           mkdir -p "$DEST"
-          FOLDER_ID="${GOFILE_URL##*/}"
-          FOLDER_ID="${FOLDER_ID%%\?*}"
-          TOKEN=$(curl -s -X POST https://api.gofile.io/accounts | jq -r '.data.token')
-          DL_URL=$(curl -s -H "Authorization: Bearer $TOKEN" -H "X-Website-Token: 4fd6sg89d7s6" "https://api.gofile.io/contents/$FOLDER_ID?wt=4fd6sg89d7s6" | jq -r '[.data.children[] | select(.name | endswith(".zip"))][0].link')
+          DL_URL=$(python3 - << 'PY'
+          import json, os, re, urllib.request
+          url = os.environ["GOFILE_URL"].strip().rstrip("/")
+          folder_id = url.split("/")[-1].split("?")[0]
+          if not folder_id:
+              raise SystemExit("Empty GoFile folder ID")
+          req = urllib.request.Request("https://api.gofile.io/accounts", data=b"", method="POST")
+          token = json.loads(urllib.request.urlopen(req).read())["data"]["token"]
+          cfg = urllib.request.urlopen("https://gofile.io/dist/js/config.js").read().decode("utf-8", "ignore")
+          m = re.search(r'wt\s*[:=]\s*"([^"]+)"', cfg)
+          wt = m.group(1) if m else "4fd6sg89d7s6"
+          def get_zip(fid):
+              r = urllib.request.Request(
+                  f"https://api.gofile.io/contents/{fid}?wt={wt}",
+                  headers={"Authorization": f"Bearer {token}", "X-Website-Token": wt, "User-Agent": "Mozilla/5.0"}
+              )
+              data = json.loads(urllib.request.urlopen(r).read())
+              if data.get("status") != "ok":
+                  raise SystemExit(f"GoFile API error: {data.get('status')}")
+              children = list((data.get("data") or {}).get("children", {}).values())
+              for c in children:
+                  if c.get("type") == "file" and c.get("name", "").endswith(".zip"):
+                      return c["link"]
+              for c in children:
+                  if c.get("type") == "folder":
+                      link = get_zip(c["id"])
+                      if link:
+                          return link
+              return None
+          link = get_zip(folder_id)
+          if not link:
+              raise SystemExit("No .zip file found in GoFile folder")
+          print(link + "|" + token)
+          PY
+          )
+          TOKEN="${DL_URL##*|}"
+          DL_URL="${DL_URL%|*}"
           curl -fL -b "accountToken=$TOKEN" -o "$DEST/fw.zip" "$DL_URL"
           unzip -j -o "$DEST/fw.zip" -d "$DEST"
           rm -f "$DEST/fw.zip"
-          printf '%s' "S948BXXU6ZZKN/OXM/S948BXXU6ZZKN/S948BXXU6ZZKN" > "$DEST/.downloaded" 
+          printf '%s' "S948BXXU6ZZKN/OXM/S948BXXU6ZZKN/S948BXXU6ZZKN" > "$DEST/.downloaded"
 
       - name: Extract source firmware
         run: |
