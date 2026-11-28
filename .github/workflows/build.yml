@@ -61,7 +61,7 @@ jobs:
           source ./buildenv.sh ${{ matrix.target }}
           ./scripts/build_dependencies.sh
 
-      - name: Download source firmware (One UI 9.5 from GoFile secret)
+      - name: Download source firmware
         env:
           GOFILE_URL: ${{ secrets.S26U_95_GOFILE_URL }}
         run: |
