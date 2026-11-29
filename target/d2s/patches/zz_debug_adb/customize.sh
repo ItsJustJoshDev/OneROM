@@ -8,9 +8,6 @@ if [[ -n "${IMPULSE_DEBUG_ADB_KEY:-}" ]]; then
 else
     SET_PROP "product" "ro.adb.secure" "0"
 fi
-else
-    SET_PROP "product" "ro.adb.secure" "0"
-fi
 SET_PROP "product" "persist.sys.usb.config" "mtp,adb"
 
 # Return to recovery after repeated failed boots so unattended tests cannot get stuck in a loop.
