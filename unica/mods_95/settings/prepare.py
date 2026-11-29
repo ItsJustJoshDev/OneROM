@@ -264,24 +264,29 @@ def prepare(module, decoded):
             source, count = re.subn(pattern_str, inject, source)
         utils_path.write_text(source, encoding="utf-8")
 
-    # 15. Rune.smali: disable S Pen, Private Display, and High Refresh Rate for exynos9820 devices
+    import os
+    has_spen = os.environ.get("TARGET_CODENAME", "") in ("d1", "d1x", "d2s", "d2x")
+
+    # 15. Rune.smali: disable Private Display, High Refresh Rate, and (for non-S-Pen devices) S Pen
+    rune_stubs = [
+        (
+            r"\.method public static supportPDSettings\(Landroid/content/Context;\)Z\n(.*?)\.end method",
+            ".method public static supportPDSettings(Landroid/content/Context;)Z\n    .locals 1\n\n    const/4 p0, 0x0\n\n    return p0\n.end method",
+        ),
+        (
+            r"\.method public static supportHighRefreshRate\(Landroid/content/Context;I\)Z\n(.*?)\.end method",
+            ".method public static supportHighRefreshRate(Landroid/content/Context;I)Z\n    .locals 0\n\n    const/4 p0, 0x0\n\n    return p0\n.end method",
+        ),
+    ]
+    if not has_spen:
+        rune_stubs.append((
+            r"\.method public static isSupportSpen\(\)Z\n(.*?)\.end method",
+            ".method public static isSupportSpen()Z\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n.end method",
+        ))
     for rune_path in decoded.glob("smali*/com/samsung/android/settings/Rune.smali"):
         source = rune_path.read_text(encoding="utf-8")
         changed = False
-        for method_sig, stub in (
-            (
-                r"\.method public static supportPDSettings\(Landroid/content/Context;\)Z\n(.*?)\.end method",
-                ".method public static supportPDSettings(Landroid/content/Context;)Z\n    .locals 1\n\n    const/4 p0, 0x0\n\n    return p0\n.end method",
-            ),
-            (
-                r"\.method public static supportHighRefreshRate\(Landroid/content/Context;I\)Z\n(.*?)\.end method",
-                ".method public static supportHighRefreshRate(Landroid/content/Context;I)Z\n    .locals 0\n\n    const/4 p0, 0x0\n\n    return p0\n.end method",
-            ),
-            (
-                r"\.method public static isSupportSpen\(\)Z\n(.*?)\.end method",
-                ".method public static isSupportSpen()Z\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n.end method",
-            ),
-        ):
+        for method_sig, stub in rune_stubs:
             new_source, count = re.subn(method_sig, stub, source, flags=re.S)
             if count:
                 source = new_source
@@ -290,8 +295,8 @@ def prepare(module, decoded):
             rune_path.write_text(source, encoding="utf-8")
             print(f"  + Patched Rune.smali (disabled S Pen, PD, HighRefreshRate)")
 
-    # 16. Remove S Pen entry from Advanced Features XML
-    for xml_path in decoded.glob("res/xml/APKTOOL_DUMMYVAL_*.xml"):
+    # 16. Remove S Pen entry from Advanced Features XML (non-S-Pen devices only)
+    for xml_path in ([] if has_spen else decoded.glob("res/xml/APKTOOL_DUMMYVAL_*.xml")):
         try:
             tree = ET.parse(xml_path)
             root = tree.getroot()
