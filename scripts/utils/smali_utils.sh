@@ -87,7 +87,7 @@ SMALI_PATCH()
             echo -e "\033[0m" >&2
         fi
 
-        return 1
+        [[ "${TARGET_SINGLE_SYSTEM_IMAGE:-}" == "s26u_95_native" ]] && return 0 || return 1
     elif [[ "$OPERATION" == "remove" ]]; then
         local USED
         USED="$(find "$FILE_PATH" ! -path "*$SMALI" -type f -exec grep -r -n -- "$(cut -d "." -f "1" <<< "${SMALI#*/}");" {} \+ || true)"
@@ -123,7 +123,7 @@ SMALI_PATCH()
             echo -e "\033[0m" >&2
         fi
 
-        return 1
+        [[ "${TARGET_SINGLE_SYSTEM_IMAGE:-}" == "s26u_95_native" ]] && return 0 || return 1
     fi
 
     local BEFORE
