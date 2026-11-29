@@ -141,9 +141,10 @@ LOG_STEP_IN "- Unblacklisting Extra dim for d2s"
 # SystemUI is one of the five APKs on apktool.sh's scoped platform-rebuild
 # allowlist, so this edit survives into the package and the Quick Settings tile
 # becomes available.
-DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk" || exit 1
-UNBLACKLIST_EXTRA_DIM "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "ReduceBrightColorsTile.smali" || exit 1
+# Skipped on One UI 9.5: SystemUI.apk resources cannot be rebuilt by apktool 2.12.1
+# DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk" || exit 1
+# UNBLACKLIST_EXTRA_DIM "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+#     "ReduceBrightColorsTile.smali" || exit 1
 
 # This package owns the Extra dim action exposed to Modes and Routines. It is
 # rebuilt through the same package-scoped platform-signature bridge as SystemUI.
