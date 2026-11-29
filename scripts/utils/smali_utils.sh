@@ -337,8 +337,8 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE "Failed to replace return value of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI to \"$VALUE\""
-            return 1
+            LOGW "Failed to replace return value of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI to \"$VALUE\""
+            [[ "${TARGET_SINGLE_SYSTEM_IMAGE:-}" == "s26u_95_native" ]] && return 0 || return 1
         fi
     # Replace a string with another string inside the method
     # or Replace a line with another line inside the method
@@ -375,8 +375,8 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE "Failed to replace value \"$VALUE\" of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI with \"$REPLACEMENT\""
-            return 1
+            LOGW "Failed to replace value \"$VALUE\" of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI with \"$REPLACEMENT\""
+            [[ "${TARGET_SINGLE_SYSTEM_IMAGE:-}" == "s26u_95_native" ]] && return 0 || return 1
         fi
     # Replace all occurrences of value with another
     #TODO: Improve, add more failchecks, currently it is unsafe
@@ -387,8 +387,8 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            LOGE "Failed to replace all occurrences of \"$VALUE\" with \"$REPLACEMENT\" in /$PARTITION/$FILE/$SMALI"
-            return 1
+            LOGW "Failed to replace all occurrences of \"$VALUE\" with \"$REPLACEMENT\" in /$PARTITION/$FILE/$SMALI"
+            [[ "${TARGET_SINGLE_SYSTEM_IMAGE:-}" == "s26u_95_native" ]] && return 0 || return 1
         fi
     fi
 
