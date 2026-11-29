@@ -103,8 +103,8 @@ jobs:
 
       - name: Build ROM
         run: |
-          source ./buildenv.sh ${{ matrix.target }}
-          ./scripts/make_rom.sh --force
+          source ./buildenv.sh ${{ matrix.target }} --9.5
+          ./scripts/make_rom.sh --9.5 --force
 
       - name: Upload to GoFile
         run: |
