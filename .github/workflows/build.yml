@@ -91,7 +91,12 @@ jobs:
           source ./buildenv.sh ${{ matrix.target }}
           DEST="$ODIN_DIR/SM-N975F_BTU"
           mkdir -p "$DEST"
-          curl -fL -A "Mozilla/5.0" -e "https://samfw.com/" -o "$DEST/fw.zip" "$D2S_FW_URL"
+          if [[ "$D2S_FW_URL" == *"drive."*google.com* ]]; then
+            python3 -m pip install --user --break-system-packages -q gdown
+            python3 -m gdown --fuzzy "$D2S_FW_URL" -O "$DEST/fw.zip"
+          else
+            curl -fL -A "Mozilla/5.0" -e "https://samfw.com/" -o "$DEST/fw.zip" "$D2S_FW_URL"
+          fi
           unzip -j -o "$DEST/fw.zip" -d "$DEST"
           rm -f "$DEST/fw.zip"
           printf '%s' "N975FXXS9HWHA/BTU/N975FXXS9HWHA/N975FXXS9HWHA" > "$DEST/.downloaded"
