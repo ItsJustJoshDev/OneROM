@@ -136,13 +136,3 @@ wait
 
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Restoring the stock Note10+ SamsungCamera"
-# The module payload is EternityROM's camera, edited after Samsung signed it:
-# apksigner reports "DOES NOT VERIFY" (the manifest lists res/*.xml entries that
-# are no longer in the zip), so PackageManager can refuse it on a clean install.
-# Ship the target firmware's own camera byte for byte; it is genuinely signed
-# and matches the device's camera HAL. validate_d2s_stock_camera() enforces it.
-DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" \
-    "system/priv-app/SamsungCamera/SamsungCamera.apk" 0 0 644 "u:object_r:system_file:s0"
-LOG_STEP_OUT
