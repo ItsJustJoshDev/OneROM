@@ -30,6 +30,8 @@ for hardware_library in \
     "$vendor_source/bin/hw/android.hardware.media.omx@1.0-service" \
     "$vendor_source/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service" \
     "$vendor_source/bin/hw/android.hardware.drm@1.3-service.widevine" \
+    "$vendor_source/bin/hw/android.hardware.cas@1.2-service" \
+    "$vendor_source/bin/hw/vendor.samsung_slsi.hardware.iva@1.0-service" \
     "$vendor_source/lib/hw/gralloc.exynos9820.so" \
     "$vendor_source"/lib/hw/camera.*.so \
     "$vendor_source"/lib/omx/*.so; do

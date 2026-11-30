@@ -114,6 +114,12 @@ for codec_library in "$WORK_DIR"/vendor/lib/omx/*.so "$WORK_DIR/vendor/lib/libst
     [[ -f "$codec_library" ]] || continue
     patchelf --set-rpath /vendor/lib/s10-runtime32 "$codec_library" || exit 1
 done
+for hal32_bin in \
+    "$WORK_DIR/vendor/bin/hw/android.hardware.cas@1.2-service" \
+    "$WORK_DIR/vendor/bin/hw/vendor.samsung_slsi.hardware.iva@1.0-service"; do
+    [[ -f "$hal32_bin" ]] || continue
+    patchelf --set-interpreter /vendor/bin/s10-linker32 --set-rpath /vendor/lib/s10-runtime32:/vendor/lib "$hal32_bin" || exit 1
+done
 rm -rf "$legacy_output"
 
 
