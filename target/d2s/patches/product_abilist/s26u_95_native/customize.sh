@@ -401,7 +401,8 @@ fi
 if [[ -f "$WORK_DIR/system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" ]]; then
     echo "  -> Patching SamsungDeviceHealthManagerService to suppress SSRM Warning"
     python3 "$SRC_DIR/scripts/internal/patch_sdhms.py" "$WORK_DIR/system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" "$WORK_DIR" || exit 1
-    SET_METADATA "system" "system/framework/s10-app-overrides/SamsungDeviceHealthManagerService.apk" 0 0 755 "u:object_r:system_file:s0"
+    SET_METADATA "system" "system/framework/s10-app-overrides" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/framework/s10-app-overrides/SamsungDeviceHealthManagerService.apk" 0 0 755 "u:object_r:system_file:s0"
     SET_METADATA "system" "system/framework/s10-app-overrides/SamsungDeviceHealthManagerService.apk/classes.jar" 0 0 644 "u:object_r:system_file:s0"
     SET_METADATA "system" "system/framework/s10-app-overrides/SamsungDeviceHealthManagerService.apk/apk.sha256" 0 0 644 "u:object_r:system_file:s0"
 fi
