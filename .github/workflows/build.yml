@@ -93,7 +93,9 @@ jobs:
           mkdir -p "$DEST"
           if [[ "$D2S_FW_URL" == *"drive."*google.com* ]]; then
             python3 -m pip install --user --break-system-packages -q gdown
-            python3 -m gdown --fuzzy "$D2S_FW_URL" -O "$DEST/fw.zip"
+            FILE_ID="$(printf '%s' "$D2S_FW_URL" | sed -n 's/.*[?&]id=\([^&]*\).*/\1/p')"
+            [ -z "$FILE_ID" ] && FILE_ID="$(printf '%s' "$D2S_FW_URL" | sed -n 's|.*/d/\([^/?]*\).*|\1|p')"
+            python3 -m gdown "${FILE_ID:-$D2S_FW_URL}" -O "$DEST/fw.zip"
           else
             curl -fL -A "Mozilla/5.0" -e "https://samfw.com/" -o "$DEST/fw.zip" "$D2S_FW_URL"
           fi
